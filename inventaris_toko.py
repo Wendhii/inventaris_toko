@@ -36,8 +36,16 @@ daftar_barang = [
     {
         "kode_barang": "5",
         "nama_barang": "Sabun",
-        "kategori": "makanan",
-        "stok": 50,
+        "kategori": "alat mandi",
+        "stok": 2,
+        "harga_satuan": 12000,
+        "status": "Aman"
+    },
+    {
+        "kode_barang": "6",
+        "nama_barang": "Sampo",
+        "kategori": "alat mandi",
+        "stok": 4,
         "harga_satuan": 12000,
         "status": "Aman"
     },
@@ -160,13 +168,18 @@ while program_start:
     elif fitur == "7":
         total_barang = 0
         total_harga = 0
+        cari_stok = False
+        stok_minus = [] 
         for laporan in daftar_barang:
             total_barang += laporan['stok'] 
             total_harga += laporan['stok'] * laporan['harga_satuan']
+            if laporan['stok'] < 5:
+                stok_minus.append(laporan["nama_barang"])  
         print(f"""
 ==== LAPORAN INVENTARIS TOKO ====
 Total Barang: {total_barang}
-Total Harga: {total_harga}
+Total Harga : {total_harga}
+Stok Kritis : {stok_minus}
 =================================""") 
     elif fitur == "0":
         program_start = False
